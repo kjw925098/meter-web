@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>오픈스트리트맵 거리 측정</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="panel hero-card">
+        <p class="eyebrow">OpenStreetMap + Nominatim</p>
+        <h1>출발지와 도착지로 실제 거리 확인</h1>
+        <p class="lead">
+          실제 존재하는 장소명을 입력하면 OpenStreetMap의 좌표 검색으로 확인하고,
+          도로 기준 거리를 바로 계산해 드립니다.
+        </p>
+      </section>
+
+      <section class="panel form-card">
+        <div class="field-wrap">
+          <label for="origin">출발지</label>
+          <input id="origin" type="text" placeholder="예: 서울역" autocomplete="off" />
+          <ul id="origin-results" class="suggestions" aria-live="polite"></ul>
+        </div>
+
+        <div class="field-wrap">
+          <label for="destination">도착지</label>
+          <input id="destination" type="text" placeholder="예: 강남역" autocomplete="off" />
+          <ul id="destination-results" class="suggestions" aria-live="polite"></ul>
+        </div>
+
+        <button id="measure-btn" type="button">거리 계산하기</button>
+        <p id="status" class="status-text">장소명을 입력한 뒤 결과를 확인하세요.</p>
+      </section>
+
+      <section class="panel result-card hidden" id="result-card">
+        <h2>결과</h2>
+        <p id="result-text" class="result-text"></p>
+        <p id="route-summary" class="route-summary"></p>
+        <a id="map-link" class="map-link" href="#" target="_blank" rel="noreferrer">지도에서 보기</a>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
